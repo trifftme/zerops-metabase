@@ -5,7 +5,7 @@ zerops:
       base: java@21
       prepareCommands:
         - wget -O /var/www/metabase.jar https://downloads.metabase.com/enterprise/v1.65.6.x/metabase.jar
-      start: java -Xmx4g --add-opens java.base/java.nio=ALL-UNNAMED  -jar metabase.jar
+      start: java -Xmx4g -XX:-UseBASE64Intrinsics --add-opens java.base/java.nio=ALL-UNNAMED -jar metabase.jar
       envVariables:
         MB_DB_TYPE: postgres
         MB_DB_DBNAME: ${metabasedb_dbName}
