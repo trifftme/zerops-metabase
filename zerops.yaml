@@ -4,7 +4,7 @@ zerops:
       os: ubuntu
       base: java@21
       prepareCommands:
-        - wget -O /var/www/metabase.jar https://downloads.metabase.com/enterprise/v1.66.1.x/metabase.jar
+        - wget -O /var/www/metabase.jar https://downloads.metabase.com/enterprise/v1.66.3.x/metabase.jar
       start: java -Xmx4g -XX:-UseBASE64Intrinsics --add-opens java.base/java.nio=ALL-UNNAMED -jar metabase.jar
       envVariables:
         MB_DB_TYPE: postgres
@@ -14,6 +14,7 @@ zerops:
         MB_DB_PASS: ${metabasedb_password}
         MB_DB_HOST: ${metabasedb_hostname}
         MB_SEND_EMAIL_ON_FIRST_LOGIN_FROM_NEW_DEVICE: false
+        MB_DISABLE_LEGACY_STARTUP_ENCRYPTION: true
       ports:
         - port: 3000
           httpSupport: true
